@@ -1,0 +1,13 @@
+!pip install streamlit
+import streamlit as st
+from PIL import Image
+import numpy as np
+
+st.title("Digit Classifier")
+uploaded_file = st.file_uploader("Upload a 28x28 grayscale image of a digit")
+if uploaded_file:
+    image = Image.open(uploaded_file).convert('L').resize((28, 28))
+    img_array = np.array(image) / 255.0
+    img_array = img_array.reshape(1, 28, 28, 1)
+    prediction = model.predict(img_array)
+    st.write(f"Predicted Digit: {np.argmax(prediction)}")
